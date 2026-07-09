@@ -6,18 +6,28 @@ import { IoMdSearch } from "react-icons/io";
 
 const ManageCategory = () => {
   const [categories, setCategories] = useState([]);
+  const [allCategories, setAllCategories] = useState([]);
 
   useEffect(() => {
     fetch("http://127.0.0.1:8000/api/categories/")
       .then((res) => res.json())
       .then((data) => {
         setCategories(data);
+        setAllCategories(data);
       });
   }, []);
 
   const handleSearch = (e) => {
-
-  }
+    const keyword = e.toLowerCase();
+    if (!keyword) {
+      setCategories(allCategories);
+    } else {
+      const filterd = allCategories.filter((c) =>
+        c.category_name.toLowerCase().includes(keyword),
+      );
+      setCategories(filterd);
+    }
+  };
   return (
     <AdminLayout>
       <div className="p-4 shadow-md rounded">
