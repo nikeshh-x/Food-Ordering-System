@@ -3,7 +3,8 @@ import AdminLayout from "../components/AdminLayout";
 import { Link } from "react-router-dom";
 import { LuPencil, LuTrash2 } from "react-icons/lu";
 import { IoMdSearch } from "react-icons/io";
-
+import { CSVLink } from "react-csv";
+import { FaFileCsv } from "react-icons/fa6";
 const ManageCategory = () => {
   const [categories, setCategories] = useState([]);
   const [allCategories, setAllCategories] = useState([]);
@@ -54,6 +55,17 @@ const ManageCategory = () => {
             />
             <IoMdSearch size={22} />
           </div>
+        </div>
+
+        <div className="flex mt-4 justify-end ">
+          <CSVLink
+            data={categories}
+            filename={'Category_List'}
+            className="bg-green-400 px-4 py-2 rounded-xl text-white font-bold flex gap-2 items-center"
+          >
+            <FaFileCsv size={20} />
+            Export to CSV
+          </CSVLink>
         </div>
 
         <div className="mt-10 ">
