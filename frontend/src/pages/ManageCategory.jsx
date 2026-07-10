@@ -5,6 +5,7 @@ import { LuPencil, LuTrash2 } from "react-icons/lu";
 import { IoMdSearch } from "react-icons/io";
 import { CSVLink } from "react-csv";
 import { FaFileCsv } from "react-icons/fa6";
+
 const ManageCategory = () => {
   const [categories, setCategories] = useState([]);
   const [allCategories, setAllCategories] = useState([]);

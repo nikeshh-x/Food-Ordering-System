@@ -1,10 +1,10 @@
 from django.shortcuts import render
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, parser_classes
 from django.contrib.auth import authenticate
 from rest_framework.response import Response
 from rest_framework import status
 from .models import Category, Food
-from .serializers import CategorySerializer
+from .serializers import CategorySerializer, FoodSerializer
 
 @api_view(['POST'])
 def admin_login_api(request):
@@ -42,3 +42,28 @@ def list_category(request):
 
     return Response(serializer.data)
 
+from rest_framework.parsers import MultiPartParser, FormParser
+
+@api_view(['POST'])
+@parser_classes([MultiPartParser, FormParser])
+def add_food_item(request):
+    serializer = FoodSerializer(data=request.data)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(
+            {
+                'message':'FoodItem added Successfully'
+            },status=status.HTTP_201_CREATED
+         )
+    return Response(
+            {
+                'message':'Failed to add Food Item'
+            },status=status.HTTP_400_BAD_REQUEST
+         )
+
+@api_view(['GET'])
+def list_foods(request):
+    foods = Food.objects.all()
+    serializer = FoodSerializer(foods, many=True)
+    
+    return Response(serializer.data)

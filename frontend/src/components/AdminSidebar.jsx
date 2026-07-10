@@ -114,11 +114,11 @@ const AdminSidebar = ({ collapsed = false, onToggleCollapse }) => {
             </li>
             {!collapsed && openMenus.food && (
               <div className="flex flex-col gap-2 ml-6">
-                <Link className="flex items-center gap-2">
+                <Link to={'/add-food'} className="flex items-center gap-2">
                   <TbCategoryPlus />
                   <span className={labelClass}>Add FoodItem</span>
                 </Link>
-                <Link className="flex items-center gap-2">
+                <Link to={'/manage-food'} className="flex items-center gap-2">
                   <TbCategory />
                   <span className={labelClass}>Manage FoodItem</span>
                 </Link>
