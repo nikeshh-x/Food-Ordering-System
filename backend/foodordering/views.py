@@ -67,3 +67,10 @@ def list_foods(request):
     serializer = FoodSerializer(foods, many=True)
     
     return Response(serializer.data)
+
+@api_view(['GET'])
+def food_search(request):
+    query = request.GET.get('q', '')
+    food = Food.objects.filter(item_name__icontains=query)
+    serializer = FoodSerializer(food, many=True)
+    return Response(serializer.data)

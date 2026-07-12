@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/ReactToastify.css";
 import { RiAdminFill } from "react-icons/ri";
+import { Link } from "react-router-dom";
+import { FaHome } from "react-icons/fa";
 
 const AdminLogin = () => {
   const [username, setUsername] = useState("");
@@ -19,11 +21,8 @@ const AdminLogin = () => {
     const data = await response.json();
 
     if (response.status === 200) {
-      toast.success(data.message);
       localStorage.setItem('adminUser', username)
-      setTimeout(() => {
-        window.location.href = "/admin-dashboard";
-      }, 2000);
+      window.location.href = "/admin-dashboard";
     } else {
       toast.error(data.error);
     }
@@ -65,6 +64,10 @@ const AdminLogin = () => {
             Login
           </button>
         </form>
+
+        <div className="text-center mt-3">
+          <Link to={'/'} className="text-blue-500 underline flex items-center justify-center gap-3"> <FaHome/>  Back to Home</Link>
+        </div>
       </div>
       <ToastContainer position="top-right" />
     </div>
